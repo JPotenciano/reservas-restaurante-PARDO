@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import CalendarioInteractivo from '../../components/CalendarioInteractivo.jsx'
-import FormularioReserva from '../../components/FormularioReserva.jsx'
+import CalendarioInteractivo from '../../componentes/CalendarioInteractivo.jsx'
+import FormularioReserva from '../../componentes/FormularioReserva.jsx'
 
 function getTodayKey() {
   const now = new Date()

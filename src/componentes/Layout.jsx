@@ -1,6 +1,6 @@
 import { Outlet } from 'react-router-dom'
-import Footer from './Subcomponents/Footer.jsx'
-import Header from './Subcomponents/Header.jsx'
+import Footer from './Subcomponentes/Footer.jsx'
+import Header from './Subcomponentes/Header.jsx'
 
 export default function Layout() {
   return (

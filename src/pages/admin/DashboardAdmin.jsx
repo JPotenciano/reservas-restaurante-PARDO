@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom'
-import ListaReservas from '../../components/ListaReservas.jsx'
+import ListaReservas from '../../componentes/ListaReservas.jsx'
 
 export default function DashboardAdmin({ reservations, updateReservation, removeReservation, stats }) {
   const navigate = useNavigate()

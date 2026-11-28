@@ -1,5 +1,5 @@
 import { Navigate } from 'react-router-dom'
-import AdminLayout from '../components/AdminLayout.jsx'
+import AdminLayout from '../componentes/AdminLayout.jsx'
 import useBooking from '../hooks/useBooking.js'
 import DashboardAdmin from '../pages/admin/DashboardAdmin.jsx'
 import BuscarDisponibilidad from '../pages/cliente/BuscarDisponibilidad.jsx'

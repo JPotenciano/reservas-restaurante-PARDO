@@ -1,3 +1,5 @@
+import { memo, useCallback, useMemo } from 'react'
+
 function toDateKey(date) {
   const year = date.getFullYear()
   const month = String(date.getMonth() + 1).padStart(2, '0')
@@ -5,7 +7,7 @@ function toDateKey(date) {
   return `${year}-${month}-${day}`
 }
 
-export default function CalendarioInteractivo({ selectedDate, onSelectDate, reservations }) {
+function CalendarioInteractivo({ selectedDate, onSelectDate, reservations }) {
   const selected = new Date(`${selectedDate}T12:00:00`)
   const year = selected.getFullYear()
   const month = selected.getMonth()
@@ -19,11 +21,20 @@ export default function CalendarioInteractivo({ selectedDate, onSelectDate, rese
     ...Array.from({ length: daysInMonth }, (_, index) => index + 1),
   ]
 
-  const changeMonth = (amount) => {
-    const nextMonth = new Date(year, month + amount, 1)
+  const reservationCounts = useMemo(() => {
+    const counts = new Map()
+    reservations.forEach(({ date }) => {
+      counts.set(date, (counts.get(date) || 0) + 1)
+    })
+    return counts
+  }, [reservations])
+
+  const changeMonth = useCallback((amount) => {
+    const currentDate = new Date(`${selectedDate}T12:00:00`)
+    const nextMonth = new Date(currentDate.getFullYear(), currentDate.getMonth() + amount, 1)
     const nextDate = new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 1)
     onSelectDate(toDateKey(nextDate))
-  }
+  }, [selectedDate, onSelectDate])
 
   return (
     <section className="card border-0 shadow-sm h-100">
@@ -44,7 +55,7 @@ export default function CalendarioInteractivo({ selectedDate, onSelectDate, rese
           {calendarDays.map((day, index) => {
             if (!day) return <div className="col p-1" key={`empty-${index}`} />
             const dateKey = toDateKey(new Date(year, month, day))
-            const count = reservations.filter((reservation) => reservation.date === dateKey).length
+            const count = reservationCounts.get(dateKey) || 0
             const isSelected = dateKey === selectedDate
             const isPast = dateKey < today
             return (
@@ -70,3 +81,5 @@ export default function CalendarioInteractivo({ selectedDate, onSelectDate, rese
     </section>
   )
 }
+
+export default memo(CalendarioInteractivo)

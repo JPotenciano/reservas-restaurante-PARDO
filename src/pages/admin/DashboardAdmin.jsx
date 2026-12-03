@@ -5,7 +5,7 @@ export default function DashboardAdmin({ reservations, updateReservation, remove
   const navigate = useNavigate()
 
   const signOut = () => {
-    sessionStorage.removeItem('pardo-admin-session')
+    sessionStorage.removeItem('pardo-admin-token')
     navigate('/admin/login')
   }
 

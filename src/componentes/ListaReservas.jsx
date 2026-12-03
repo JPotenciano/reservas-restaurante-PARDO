@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { memo, useMemo, useState } from 'react'
 
 function formatDate(date) {
   return new Date(`${date}T12:00:00`).toLocaleDateString('es-PE', {
@@ -8,7 +8,7 @@ function formatDate(date) {
   })
 }
 
-export default function ListaReservas({
+function ListaReservas({
   reservations,
   onRemove,
   onUpdate,
@@ -17,6 +17,10 @@ export default function ListaReservas({
   const [editingId, setEditingId] = useState(null)
   const [draft, setDraft] = useState(null)
   const [error, setError] = useState('')
+  const sortedReservations = useMemo(
+    () => [...reservations].sort((a, b) => `${a.date}${a.startTime}`.localeCompare(`${b.date}${b.startTime}`)),
+    [reservations],
+  )
 
   if (!reservations.length) {
     return <div className="alert alert-light border mb-0">{emptyMessage}</div>
@@ -34,14 +38,14 @@ export default function ListaReservas({
     setError('')
   }
 
-  const saveChanges = (event, reservationId) => {
+  const saveChanges = async (event, reservationId) => {
     event.preventDefault()
     if (draft.startTime >= draft.endTime) {
       setError('La hora de fin debe ser posterior a la hora de inicio.')
       return
     }
 
-    const result = onUpdate(reservationId, {
+    const result = await onUpdate(reservationId, {
       ...draft,
       guests: Number(draft.guests),
       table: Number(draft.table),
@@ -75,9 +79,7 @@ export default function ListaReservas({
           </tr>
         </thead>
         <tbody>
-          {[...reservations]
-            .sort((a, b) => `${a.date}${a.startTime}`.localeCompare(`${b.date}${b.startTime}`))
-            .map((reservation) => (
+          {sortedReservations.map((reservation) => (
               <>
                 <tr key={reservation.id}>
                   <td>
@@ -175,3 +177,5 @@ export default function ListaReservas({
     </div>
   )
 }
+
+export default memo(ListaReservas)

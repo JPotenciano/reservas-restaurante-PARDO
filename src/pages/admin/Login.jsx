@@ -1,20 +1,27 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { reservationsApi } from '../../services/reservationsApi.js'
 
 export default function Login() {
+  const [email, setEmail] = useState('admin@example.com')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const navigate = useNavigate()
 
-  const signIn = (event) => {
+  const signIn = async (event) => {
     event.preventDefault()
-    if (password === 'pardo2026') {
-      sessionStorage.setItem('pardo-admin-session', 'active')
+    try {
+      const data = await reservationsApi.login(email, password)
+      if (data.user.role !== 'admin') {
+        setError('Esta cuenta no tiene permisos administrativos.')
+        return
+      }
+      sessionStorage.setItem('pardo-admin-token', data.token)
       navigate('/admin', { replace: true })
-      return
+    } catch (error) {
+      setPassword('')
+      setError(error.message)
     }
-    setPassword('')
-    setError('Contraseña incorrecta. Para la demostración, usa pardo2026.')
   }
 
   return (
@@ -26,12 +33,14 @@ export default function Login() {
             <h1 className="h3 mt-4">Acceso administrativo</h1>
             <p className="text-secondary">Ingresa para gestionar las reservas del restaurante.</p>
             <form onSubmit={signIn}>
-              <label className="form-label" htmlFor="password">Contraseña de demostración</label>
+              <label className="form-label" htmlFor="email">Correo</label>
+              <input className="form-control mb-3" id="email" type="email" value={email} onChange={(event) => { setEmail(event.target.value); setError('') }} required />
+              <label className="form-label" htmlFor="password">Contraseña</label>
               <input className="form-control form-control-lg" id="password" type="password" value={password} onChange={(event) => { setPassword(event.target.value); setError('') }} required />
               {error && <div className="alert alert-danger mt-3 mb-0" role="alert">{error}</div>}
               <button className="btn btn-dark btn-lg w-100 mt-4" type="submit">Ingresar al panel</button>
             </form>
-            <div className="alert alert-warning mt-4 mb-0 small">Demo académica: contraseña <strong>pardo2026</strong>. No usar en producción.</div>
+            <div className="alert alert-warning mt-4 mb-0 small">Cuenta demostrativa: <strong>admin@example.com</strong> / <strong>pardo2026</strong>.</div>
           </div>
         </div>
       </div>

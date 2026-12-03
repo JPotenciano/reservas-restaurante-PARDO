@@ -12,8 +12,8 @@ export default function BuscarDisponibilidad({ reservations, addReservation }) {
   const [selectedDate, setSelectedDate] = useState(getTodayKey)
   const navigate = useNavigate()
 
-  const submitReservation = (reservation) => {
-    const result = addReservation(reservation)
+  const submitReservation = async (reservation) => {
+    const result = await addReservation(reservation)
     if (result.success) navigate('/confirmacion', { state: { reservation: result.reservation } })
     return result
   }

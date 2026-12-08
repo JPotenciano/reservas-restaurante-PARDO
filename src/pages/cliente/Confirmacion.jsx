@@ -1,13 +1,15 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { useSelector } from 'react-redux'
 
 export default function Confirmacion() {
-  const reservation = useSelector((state) => state.reservations.lastCreatedReservation)
+  const location = useLocation()
+  const savedReservation = useSelector((state) => state.reservations.lastCreatedReservation)
+  const reservation = location.state?.reservation || savedReservation
 
   if (!reservation) {
     return (
       <div className="container py-5 text-center">
-        <div className="card border-0 shadow-sm mx-auto" style={{ maxWidth: '34rem' }}>
+        <div className="card border-0 shadow-sm mx-auto confirmation-card--empty">
           <div className="card-body p-5">
             <h1 className="h3">No encontramos esa confirmación</h1>
             <p className="text-secondary">Puedes crear una nueva reserva cuando quieras.</p>
@@ -20,7 +22,7 @@ export default function Confirmacion() {
 
   return (
     <div className="container py-5">
-      <div className="card border-0 shadow-sm mx-auto text-center" style={{ maxWidth: '42rem' }}>
+      <div className="card border-0 shadow-sm mx-auto text-center confirmation-card">
         <div className="card-body p-4 p-md-5">
           <div className="display-3 text-success mb-3" aria-hidden="true">✓</div>
           <span className="badge text-bg-success rounded-pill mb-3">RESERVA CONFIRMADA</span>

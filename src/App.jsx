@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Provider, useDispatch } from 'react-redux'
 import { RouterProvider } from 'react-router-dom'
+import { AuthProvider } from './context/AuthContext.jsx'
 import router from './router/router.jsx'
 import { reservationsApi } from './services/reservationsApi.js'
 import { fetchReservations } from './store/bookingSlice.js'
@@ -18,9 +19,11 @@ function ReservationEvents() {
 
 export default function App() {
   return (
-    <Provider store={store}>
-      <ReservationEvents />
-      <RouterProvider router={router} />
-    </Provider>
+    <AuthProvider>
+      <Provider store={store}>
+        <ReservationEvents />
+        <RouterProvider router={router} />
+      </Provider>
+    </AuthProvider>
   )
 }

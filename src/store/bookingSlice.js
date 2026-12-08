@@ -80,7 +80,13 @@ const bookingSlice = createSlice({
     error: null,
     lastCreatedReservation: null,
   },
-  reducers: {},
+  reducers: {
+    reservationsLoaded: (state, action) => {
+      state.items = action.payload
+      state.status = 'succeeded'
+      state.error = null
+    },
+  },
   extraReducers: (builder) => {
     builder
       .addCase(fetchReservations.pending, (state) => {
@@ -112,5 +118,6 @@ const bookingSlice = createSlice({
   },
 })
 
+export const { reservationsLoaded } = bookingSlice.actions
 export const bookingReducer = bookingSlice.reducer
 export default bookingSlice.reducer

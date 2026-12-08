@@ -1,16 +1,19 @@
-import { Navigate } from 'react-router-dom'
+import { Navigate, useLoaderData } from 'react-router-dom'
 import AdminLayout from '../componentes/AdminLayout.jsx'
+import { useAuth } from '../context/useAuth.js'
 import useBooking from '../hooks/useBooking.js'
 import DashboardAdmin from '../pages/admin/DashboardAdmin.jsx'
 import BuscarDisponibilidad from '../pages/cliente/BuscarDisponibilidad.jsx'
 
 export function BookingPage() {
-  const { reservations } = useBooking()
+  const loadedReservations = useLoaderData()
+  const { reservations } = useBooking(loadedReservations)
   return <BuscarDisponibilidad reservations={reservations} />
 }
 
 export function AdminPage() {
-  const { reservations, updateReservation, removeReservation, stats } = useBooking()
+  const loadedReservations = useLoaderData()
+  const { reservations, updateReservation, removeReservation, stats } = useBooking(loadedReservations)
   return (
     <DashboardAdmin
       reservations={reservations}
@@ -22,7 +25,8 @@ export function AdminPage() {
 }
 
 export function AdminRoute() {
-  return sessionStorage.getItem('pardo-admin-token')
+  const { isAuthenticated, role } = useAuth()
+  return isAuthenticated && role === 'admin'
     ? <AdminLayout />
     : <Navigate to="/admin/login" replace />
 }

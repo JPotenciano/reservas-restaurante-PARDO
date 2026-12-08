@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { useAuth } from '../../context/useAuth.js'
 import { getApiErrorMessage, reservationsApi } from '../../services/reservationsApi.js'
 
 export default function Login() {
@@ -7,6 +8,7 @@ export default function Login() {
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const navigate = useNavigate()
+  const { signIn: authenticate } = useAuth()
 
   const signIn = async (event) => {
     event.preventDefault()
@@ -16,7 +18,7 @@ export default function Login() {
         setError('Esta cuenta no tiene permisos administrativos.')
         return
       }
-      sessionStorage.setItem('pardo-admin-token', data.token)
+      authenticate(data)
       navigate('/admin', { replace: true })
     } catch (error) {
       setPassword('')
@@ -27,7 +29,7 @@ export default function Login() {
   return (
     <div className="min-vh-100 bg-light d-flex align-items-center py-5">
       <div className="container">
-        <div className="card border-0 shadow-sm mx-auto" style={{ maxWidth: '28rem' }}>
+        <div className="card border-0 shadow-sm mx-auto login-card">
           <div className="card-body p-4 p-md-5">
             <Link to="/" className="text-decoration-none text-danger fw-bold">← PARDO</Link>
             <h1 className="h3 mt-4">Acceso administrativo</h1>

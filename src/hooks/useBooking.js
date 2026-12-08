@@ -1,20 +1,27 @@
-import { useCallback, useMemo } from 'react'
+import { useCallback, useEffect, useMemo } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import {
   createReservation,
   fetchReservations,
   removeReservation,
+  reservationsLoaded,
   reservationsOverlap,
   updateReservation,
 } from '../store/bookingSlice.js'
 
 export { reservationsOverlap }
 
-export default function useBooking() {
+export default function useBooking(initialReservations = []) {
   const dispatch = useDispatch()
-  const reservations = useSelector((state) => state.reservations.items)
+  const storedReservations = useSelector((state) => state.reservations.items)
   const status = useSelector((state) => state.reservations.status)
   const loadError = useSelector((state) => state.reservations.error)
+
+  useEffect(() => {
+    dispatch(reservationsLoaded(initialReservations))
+  }, [dispatch, initialReservations])
+
+  const reservations = status === 'idle' ? initialReservations : storedReservations
 
   const addReservation = useCallback(async (reservation) => {
     try {

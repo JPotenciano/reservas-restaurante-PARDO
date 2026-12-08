@@ -68,7 +68,7 @@ function CalendarioInteractivo({ selectedDate, onSelectDate, reservations }) {
                   aria-label={`${day} ${selected.toLocaleDateString('es-PE', { month: 'long' })}${count ? `, ${count} reservas` : ''}`}
                 >
                   <span className="d-block">{day}</span>
-                  <span className={`d-block small ${isSelected ? 'text-white' : 'text-danger'}`} style={{ minHeight: '1rem' }}>
+                  <span className={`d-block small calendar-day-count ${isSelected ? 'text-white' : 'text-danger'}`}>
                     {count ? `• ${count}` : '\u00a0'}
                   </span>
                 </button>

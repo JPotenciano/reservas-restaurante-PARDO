@@ -1,0 +1,15 @@
+.calendar-day-count {
+  min-height: 1rem;
+}
+
+.confirmation-card--empty {
+  max-width: 34rem;
+}
+
+.confirmation-card {
+  max-width: 42rem;
+}
+
+.login-card {
+  max-width: 28rem;
+}

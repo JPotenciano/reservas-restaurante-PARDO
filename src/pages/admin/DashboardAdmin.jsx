@@ -1,11 +1,13 @@
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import { useAuth } from '../../context/useAuth.js'
 import ListaReservas from '../../componentes/ListaReservas.jsx'
 
 export default function DashboardAdmin({ reservations, updateReservation, removeReservation, stats }) {
   const navigate = useNavigate()
+  const { signOut: logout } = useAuth()
 
   const signOut = () => {
-    sessionStorage.removeItem('pardo-admin-token')
+    logout()
     navigate('/admin/login')
   }
 
@@ -16,7 +18,10 @@ export default function DashboardAdmin({ reservations, updateReservation, remove
           <p className="text-danger fw-semibold small text-uppercase mb-1">Panel de control</p>
           <h1 className="h2 mb-0">Gestión de reservas</h1>
         </div>
-        <button className="btn btn-outline-secondary" type="button" onClick={signOut}>Cerrar sesión</button>
+        <div className="d-flex gap-2">
+          <Link className="btn btn-danger" to="/">Crear reserva</Link>
+          <button className="btn btn-outline-secondary" type="button" onClick={signOut}>Cerrar sesión</button>
+        </div>
       </div>
       <div className="row g-3 mb-4">
         <div className="col-12 col-sm-4">

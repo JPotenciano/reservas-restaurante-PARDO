@@ -26,7 +26,9 @@ export const reservationsApi = {
   },
   getById: async (id) => (await client.get(`/reservations/${encodeURIComponent(id)}`)).data,
   create: async (reservation) => (await client.post('/reservations', reservation)).data,
-  update: async (id, changes) => (await client.put(`/reservations/${encodeURIComponent(id)}`, changes)).data,
+  update: async (id, changes) => (await client.patch(`/reservations/${encodeURIComponent(id)}`, changes)).data,
   remove: async (id) => (await client.delete(`/reservations/${encodeURIComponent(id)}`)).data,
+  register: async (name, email, password) => (await client.post('/auth/register', { name, email, password })).data,
   login: async (email, password) => (await client.post('/auth/login', { email, password })).data,
+  profile: async () => (await client.get('/auth/profile')).data,
 }

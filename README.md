@@ -26,7 +26,7 @@ npm run dev
 ```
 
 Abre la URL que muestra Vite en la terminal (por defecto, `http://localhost:5173`).
-El frontend consume la API REST del servidor Express mediante Axios. Redux Toolkit administra las reservas; los loaders de React Router cargan datos al entrar a las vistas y una action procesa la creación de reservas. Los endpoints son `GET/POST /reservations` y `GET/PUT/DELETE /reservations/:id`; las consultas por ID y las operaciones de actualización y eliminación requieren autenticación administrativa. El flujo `GET /reservations/events` usa Server-Sent Events para notificar cambios y actualizar las vistas abiertas sin recargar la página. Configura la dirección de la API con `VITE_API_URL` (ver `.env.example`). Las reservas no se guardan en el navegador.
+El frontend consume la API REST del servidor Express mediante Axios. Redux Toolkit administra las reservas y Context + `useReducer` administra la autenticación y el rol activo. Los loaders de React Router leen las reservas del backend y una action procesa su creación. Los endpoints incluyen `GET/POST /reservations` y `GET/PATCH/DELETE /reservations/:id`; la consulta por ID y las operaciones de actualización y eliminación requieren rol administrativo. El flujo `GET /reservations/events` usa Server-Sent Events para notificar cambios y actualizar las vistas abiertas sin recargar la página. Configura la dirección de la API con `VITE_API_URL` (ver `.env.example`). Las reservas no se guardan en el navegador.
 
 ## Otros comandos
 

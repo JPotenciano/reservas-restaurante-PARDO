@@ -6,6 +6,11 @@ jest.mock('../store/store.js', () => ({
   store: { dispatch: jest.fn() },
 }))
 
+jest.mock('../services/reservationsApi.js', () => ({
+  getApiErrorMessage: jest.fn(),
+  reservationsApi: { list: jest.fn() },
+}))
+
 jest.mock('react-router-dom', () => ({
   redirect: jest.fn((path) => ({
     status: 302,
@@ -13,9 +18,10 @@ jest.mock('react-router-dom', () => ({
   })),
 }))
 
+import { reservationsApi } from '../services/reservationsApi.js'
 import { createReservation } from '../store/bookingSlice.js'
 import { store } from '../store/store.js'
-import { createReservationAction } from './bookingData.js'
+import { createReservationAction, reservationsLoader } from './bookingData.js'
 
 const formValues = {
   name: 'Ana Pérez',
@@ -38,6 +44,13 @@ function requestWith(values) {
 describe('createReservationAction', () => {
   beforeEach(() => {
     jest.clearAllMocks()
+  })
+
+  test('reservationsLoader returns the reservations read from the API', async () => {
+    const reservations = [{ id: 'reservation-1', name: 'Ana Pérez' }]
+    reservationsApi.list.mockResolvedValue({ reservations })
+
+    await expect(reservationsLoader()).resolves.toEqual(reservations)
   })
 
   test('converts form numbers, dispatches the create action, and redirects on success', async () => {

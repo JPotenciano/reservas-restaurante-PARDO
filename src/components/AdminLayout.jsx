@@ -1,5 +1,5 @@
 import { Outlet } from 'react-router-dom'
-import Sidebar from './Subcomponentes/Sidebar.jsx'
+import Sidebar from './Sidebar.jsx'
 
 export default function AdminLayout() {
   return (

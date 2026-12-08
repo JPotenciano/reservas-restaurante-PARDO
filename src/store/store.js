@@ -1,8 +1,8 @@
 import { configureStore } from '@reduxjs/toolkit'
-import bookingReducer from './bookingSlice.js'
+import reservasReducer from './reservasSlice.js'
 
 export const store = configureStore({
   reducer: {
-    reservations: bookingReducer,
+    reservations: reservasReducer,
   },
 })

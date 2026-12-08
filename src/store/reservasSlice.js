@@ -1,5 +1,6 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
-import { getApiErrorMessage, reservationsApi } from '../services/reservationsApi.js'
+import { getApiErrorMessage } from '../services/api.js'
+import { reservasService } from '../services/reservasService.js'
 
 export function reservationsOverlap(first, second) {
   return first.startTime < second.endTime && first.endTime > second.startTime
@@ -18,7 +19,7 @@ export const fetchReservations = createAsyncThunk(
   'reservations/fetchAll',
   async (_, { rejectWithValue }) => {
     try {
-      const { reservations } = await reservationsApi.list()
+      const { reservations } = await reservasService.list()
       return reservations
     } catch (error) {
       return rejectWithValue(getApiErrorMessage(error))
@@ -35,7 +36,7 @@ export const createReservation = createAsyncThunk(
     }
 
     try {
-      const { reservation: savedReservation } = await reservationsApi.create(reservation)
+      const { reservation: savedReservation } = await reservasService.create(reservation)
       return savedReservation
     } catch (error) {
       return rejectWithValue(getApiErrorMessage(error))
@@ -52,7 +53,7 @@ export const updateReservation = createAsyncThunk(
     }
 
     try {
-      await reservationsApi.update(id, changes)
+      await reservasService.update(id, changes)
       return { id, changes }
     } catch (error) {
       return rejectWithValue(getApiErrorMessage(error))
@@ -64,7 +65,7 @@ export const removeReservation = createAsyncThunk(
   'reservations/remove',
   async (id, { rejectWithValue }) => {
     try {
-      await reservationsApi.remove(id)
+      await reservasService.remove(id)
       return id
     } catch (error) {
       return rejectWithValue(getApiErrorMessage(error))
@@ -72,7 +73,7 @@ export const removeReservation = createAsyncThunk(
   },
 )
 
-const bookingSlice = createSlice({
+const reservasSlice = createSlice({
   name: 'reservations',
   initialState: {
     items: [],
@@ -118,6 +119,6 @@ const bookingSlice = createSlice({
   },
 })
 
-export const { reservationsLoaded } = bookingSlice.actions
-export const bookingReducer = bookingSlice.reducer
-export default bookingSlice.reducer
+export const { reservationsLoaded } = reservasSlice.actions
+export const reservasReducer = reservasSlice.reducer
+export default reservasSlice.reducer

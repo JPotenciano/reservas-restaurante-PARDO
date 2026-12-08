@@ -1,32 +1,21 @@
-import { Navigate, useLoaderData } from 'react-router-dom'
-import AdminLayout from '../componentes/AdminLayout.jsx'
-import { useAuth } from '../context/useAuth.js'
+import { useLoaderData } from 'react-router-dom'
 import useBooking from '../hooks/useBooking.js'
-import DashboardAdmin from '../pages/admin/DashboardAdmin.jsx'
-import BuscarDisponibilidad from '../pages/cliente/BuscarDisponibilidad.jsx'
+import PanelAdmin from '../pages/admin/PanelAdmin.jsx'
+import NuevaReserva from '../pages/cliente/NuevaReserva.jsx'
 
-export function BookingPage() {
+export function ReservationPage() {
   const loadedReservations = useLoaderData()
   const { reservations } = useBooking(loadedReservations)
-  return <BuscarDisponibilidad reservations={reservations} />
+  return <NuevaReserva reservations={reservations} />
 }
 
 export function AdminPage() {
   const loadedReservations = useLoaderData()
-  const { reservations, updateReservation, removeReservation, stats } = useBooking(loadedReservations)
+  const { reservations, stats } = useBooking(loadedReservations)
   return (
-    <DashboardAdmin
+    <PanelAdmin
       reservations={reservations}
-      updateReservation={updateReservation}
-      removeReservation={removeReservation}
       stats={stats}
     />
   )
-}
-
-export function AdminRoute() {
-  const { isAuthenticated, role } = useAuth()
-  return isAuthenticated && role === 'admin'
-    ? <AdminLayout />
-    : <Navigate to="/admin/login" replace />
 }

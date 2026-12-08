@@ -1,14 +1,9 @@
-jest.mock('../store/bookingSlice.js', () => ({
+jest.mock('../../store/reservasSlice.js', () => ({
   createReservation: jest.fn((reservation) => ({ type: 'createReservation', payload: reservation })),
 }))
 
-jest.mock('../store/store.js', () => ({
+jest.mock('../../store/store.js', () => ({
   store: { dispatch: jest.fn() },
-}))
-
-jest.mock('../services/reservationsApi.js', () => ({
-  getApiErrorMessage: jest.fn(),
-  reservationsApi: { list: jest.fn() },
 }))
 
 jest.mock('react-router-dom', () => ({
@@ -18,10 +13,9 @@ jest.mock('react-router-dom', () => ({
   })),
 }))
 
-import { reservationsApi } from '../services/reservationsApi.js'
-import { createReservation } from '../store/bookingSlice.js'
-import { store } from '../store/store.js'
-import { createReservationAction, reservationsLoader } from './bookingData.js'
+import { createReservation } from '../../store/reservasSlice.js'
+import { store } from '../../store/store.js'
+import { createReservationAction } from './createReservationAction.js'
 
 const formValues = {
   name: 'Ana Pérez',
@@ -46,13 +40,6 @@ describe('createReservationAction', () => {
     jest.clearAllMocks()
   })
 
-  test('reservationsLoader returns the reservations read from the API', async () => {
-    const reservations = [{ id: 'reservation-1', name: 'Ana Pérez' }]
-    reservationsApi.list.mockResolvedValue({ reservations })
-
-    await expect(reservationsLoader()).resolves.toEqual(reservations)
-  })
-
   test('converts form numbers, dispatches the create action, and redirects on success', async () => {
     store.dispatch.mockReturnValue({ unwrap: async () => ({ id: 'reservation-1' }) })
 
@@ -68,9 +55,9 @@ describe('createReservationAction', () => {
   })
 
   test('returns a visible error when reservation data is incomplete', async () => {
-    const incompleteValues = { ...formValues, email: '' }
-
-    const result = await createReservationAction({ request: requestWith(incompleteValues) })
+    const result = await createReservationAction({
+      request: requestWith({ ...formValues, email: '' }),
+    })
 
     expect(result.error).toMatch(/campos requeridos/i)
     expect(store.dispatch).not.toHaveBeenCalled()

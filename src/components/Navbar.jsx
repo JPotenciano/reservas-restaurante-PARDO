@@ -1,7 +1,7 @@
 import { Link, NavLink } from 'react-router-dom'
-import { useAuth } from '../../context/useAuth.js'
+import { useAuth } from '../context/useAuth.js'
 
-export default function Header() {
+export default function Navbar() {
   const { role, isAuthenticated } = useAuth()
 
   return (
@@ -25,7 +25,8 @@ export default function Header() {
         <div className="collapse navbar-collapse" id="mainNavigation">
           <div className="navbar-nav ms-auto align-items-lg-center gap-lg-3">
             <span className="badge rounded-pill text-bg-light">{role === 'admin' ? 'Administrador' : 'Cliente'}</span>
-            <NavLink className="nav-link" to="/">Reservar una mesa</NavLink>
+            <NavLink className="nav-link" to="/">Inicio</NavLink>
+            <NavLink className="nav-link" to="/reservas/nueva">Reservar una mesa</NavLink>
             <NavLink className="nav-link" to={role === 'client' && isAuthenticated ? '/cliente/perfil' : '/cliente/acceso'}>
               {role === 'client' && isAuthenticated ? 'Mi cuenta' : 'Acceso cliente'}
             </NavLink>

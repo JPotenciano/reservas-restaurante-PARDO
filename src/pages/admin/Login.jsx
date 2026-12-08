@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/useAuth.js'
-import { getApiErrorMessage, reservationsApi } from '../../services/reservationsApi.js'
+import { getApiErrorMessage } from '../../services/api.js'
+import { authService } from '../../services/reservasService.js'
 
 export default function Login() {
   const [email, setEmail] = useState('admin@example.com')
@@ -13,7 +14,7 @@ export default function Login() {
   const signIn = async (event) => {
     event.preventDefault()
     try {
-      const data = await reservationsApi.login(email, password)
+      const data = await authService.login(email, password)
       if (data.user.role !== 'admin') {
         setError('Esta cuenta no tiene permisos administrativos.')
         return

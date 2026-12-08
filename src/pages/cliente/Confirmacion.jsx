@@ -13,7 +13,7 @@ export default function Confirmacion() {
           <div className="card-body p-5">
             <h1 className="h3">No encontramos esa confirmación</h1>
             <p className="text-secondary">Puedes crear una nueva reserva cuando quieras.</p>
-            <Link className="btn btn-danger rounded-pill px-4" to="/">Hacer una reserva</Link>
+            <Link className="btn btn-danger rounded-pill px-4" to="/reservas/nueva">Hacer una reserva</Link>
           </div>
         </div>
       </div>

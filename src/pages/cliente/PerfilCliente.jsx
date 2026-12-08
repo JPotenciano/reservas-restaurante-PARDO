@@ -20,7 +20,7 @@ export default function PerfilCliente() {
           <p className="text-secondary">{user.name}</p>
           <p>{user.email}</p>
           <div className="d-flex flex-wrap gap-2 mt-4">
-            <Link className="btn btn-danger" to="/">Hacer una reserva</Link>
+            <Link className="btn btn-danger" to="/reservas/nueva">Hacer una reserva</Link>
             <button className="btn btn-outline-secondary" type="button" onClick={logout}>Cerrar sesión</button>
           </div>
         </div>

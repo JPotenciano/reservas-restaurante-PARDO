@@ -1,16 +1,19 @@
-jest.mock('../services/reservationsApi.js', () => ({
+jest.mock('../services/api.js', () => ({
   getApiErrorMessage: jest.fn(),
-  reservationsApi: {},
+}))
+
+jest.mock('../services/reservasService.js', () => ({
+  reservasService: {},
 }))
 
 import {
-  bookingReducer,
+  reservasReducer,
   createReservation,
   fetchReservations,
   removeReservation,
   reservationsOverlap,
   updateReservation,
-} from './bookingSlice.js'
+} from './reservasSlice.js'
 
 const firstReservation = {
   id: 'reservation-1',
@@ -19,12 +22,12 @@ const firstReservation = {
   endTime: '19:00',
 }
 
-describe('bookingReducer', () => {
+describe('reservasReducer', () => {
   test('tracks API loading and loaded reservations', () => {
-    const loadingState = bookingReducer(undefined, fetchReservations.pending('request-1'))
+    const loadingState = reservasReducer(undefined, fetchReservations.pending('request-1'))
     expect(loadingState.status).toBe('loading')
 
-    const loadedState = bookingReducer(
+    const loadedState = reservasReducer(
       loadingState,
       fetchReservations.fulfilled([firstReservation], 'request-1'),
     )
@@ -34,14 +37,14 @@ describe('bookingReducer', () => {
 
   test('applies successful create, update, and remove actions', () => {
     const createdReservation = { ...firstReservation, guests: 2 }
-    const createdState = bookingReducer(
+    const createdState = reservasReducer(
       undefined,
       createReservation.fulfilled(createdReservation, 'request-1', createdReservation),
     )
     expect(createdState.items).toEqual([createdReservation])
     expect(createdState.lastCreatedReservation).toEqual(createdReservation)
 
-    const updatedState = bookingReducer(
+    const updatedState = reservasReducer(
       createdState,
       updateReservation.fulfilled(
         { id: firstReservation.id, changes: { guests: 3 } },
@@ -51,7 +54,7 @@ describe('bookingReducer', () => {
     )
     expect(updatedState.items[0].guests).toBe(3)
 
-    const removedState = bookingReducer(
+    const removedState = reservasReducer(
       updatedState,
       removeReservation.fulfilled(firstReservation.id, 'request-3', firstReservation.id),
     )
@@ -59,7 +62,7 @@ describe('bookingReducer', () => {
   })
 
   test('records an API error when loading fails', () => {
-    const failedState = bookingReducer(
+    const failedState = reservasReducer(
       undefined,
       fetchReservations.rejected(null, 'request-1', undefined, 'Servidor no disponible'),
     )

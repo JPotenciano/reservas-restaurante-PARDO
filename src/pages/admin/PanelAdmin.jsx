@@ -1,8 +1,8 @@
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/useAuth.js'
-import ListaReservas from '../../componentes/ListaReservas.jsx'
+import ListaReservas from '../../components/ListaReservas.jsx'
 
-export default function DashboardAdmin({ reservations, updateReservation, removeReservation, stats }) {
+export default function PanelAdmin({ reservations, stats }) {
   const navigate = useNavigate()
   const { signOut: logout } = useAuth()
 
@@ -19,7 +19,7 @@ export default function DashboardAdmin({ reservations, updateReservation, remove
           <h1 className="h2 mb-0">Gestión de reservas</h1>
         </div>
         <div className="d-flex gap-2">
-          <Link className="btn btn-danger" to="/">Crear reserva</Link>
+          <Link className="btn btn-danger" to="/reservas/nueva">Crear reserva</Link>
           <button className="btn btn-outline-secondary" type="button" onClick={signOut}>Cerrar sesión</button>
         </div>
       </div>
@@ -46,11 +46,7 @@ export default function DashboardAdmin({ reservations, updateReservation, remove
             <h2 className="h5 mb-0">Todas las reservas</h2>
             <span className="badge rounded-pill text-bg-light">{reservations.length} total</span>
           </div>
-          <ListaReservas
-            reservations={reservations}
-            onUpdate={updateReservation}
-            onRemove={removeReservation}
-          />
+          <ListaReservas reservations={reservations} />
         </div>
       </section>
     </div>

@@ -2,6 +2,8 @@
 
 Aplicación responsiva para consultar fechas, registrar reservas y administrarlas desde un panel. Construida con React, Redux Toolkit, React Router, Axios, Vite y Bootstrap.
 
+La estructura separa páginas por rol en `src/pages`, elementos reutilizables en `src/components`, rutas en `src/router`, estilos globales en `src/styles.css`, Axios y servicios en `src/services`, y la sesión y reservas en `src/context` y `src/store`. Los loaders y actions viven en subcarpetas propias de `src/services`.
+
 ## Requisitos
 
 - Node.js 20.19+ o 22.12+

@@ -1,13 +1,13 @@
 import { useState } from 'react'
-import CalendarioInteractivo from '../../componentes/CalendarioInteractivo.jsx'
-import FormularioReserva from '../../componentes/FormularioReserva.jsx'
+import CalendarioInteractivo from '../../components/CalendarioInteractivo.jsx'
+import FormularioReserva from '../../components/FormularioReserva.jsx'
 
 function getTodayKey() {
   const now = new Date()
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
 }
 
-export default function BuscarDisponibilidad({ reservations }) {
+export default function NuevaReserva({ reservations }) {
   const [selectedDate, setSelectedDate] = useState(getTodayKey)
 
   return (

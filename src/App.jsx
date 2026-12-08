@@ -3,14 +3,14 @@ import { Provider, useDispatch } from 'react-redux'
 import { RouterProvider } from 'react-router-dom'
 import { AuthProvider } from './context/AuthContext.jsx'
 import router from './router/router.jsx'
-import { reservationsApi } from './services/reservationsApi.js'
-import { fetchReservations } from './store/bookingSlice.js'
+import { reservasService } from './services/reservasService.js'
+import { fetchReservations } from './store/reservasSlice.js'
 import { store } from './store/store.js'
 
 function ReservationEvents() {
   const dispatch = useDispatch()
 
-  useEffect(() => reservationsApi.subscribe(() => {
+  useEffect(() => reservasService.subscribe(() => {
     dispatch(fetchReservations())
   }), [dispatch])
 

@@ -1,11 +1,12 @@
 import { useMemo, useState } from 'react'
+import { Form, useActionData, useNavigation } from 'react-router-dom'
 import { reservationsOverlap } from '../hooks/useBooking.js'
 
 const TABLES = Array.from({ length: 12 }, (_, index) => index + 1)
 const today = new Date()
 const todayKey = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`
 
-export default function FormularioReserva({ selectedDate, onSelectDate, reservations, onSubmit }) {
+export default function FormularioReserva({ selectedDate, onSelectDate, reservations }) {
   const [form, setForm] = useState({
     name: '',
     email: '',
@@ -17,6 +18,9 @@ export default function FormularioReserva({ selectedDate, onSelectDate, reservat
     notes: '',
   })
   const [error, setError] = useState('')
+  const actionData = useActionData()
+  const navigation = useNavigation()
+  const isSubmitting = navigation.state === 'submitting'
 
   const conflict = useMemo(() => {
     if (!selectedDate || !form.startTime || !form.endTime || !form.table || form.startTime >= form.endTime) {
@@ -41,17 +45,17 @@ export default function FormularioReserva({ selectedDate, onSelectDate, reservat
   }
 
   const submitForm = (event) => {
-    event.preventDefault()
     if (conflict) {
+      event.preventDefault()
       setError('Esta mesa ya tiene una reserva que coincide con ese horario.')
       return
     }
     if (form.startTime >= form.endTime) {
+      event.preventDefault()
       setError('La hora de fin debe ser posterior a la hora de inicio.')
       return
     }
-    const result = onSubmit({ ...form, date: selectedDate, guests: Number(form.guests), table: Number(form.table) })
-    if (!result.success) setError(result.message)
+    setError('')
   }
 
   return (
@@ -59,7 +63,7 @@ export default function FormularioReserva({ selectedDate, onSelectDate, reservat
       <div className="card-body p-4 p-lg-5">
         <h2 className="h4 mb-1">Completa tu reserva</h2>
         <p className="text-secondary mb-4">Te esperamos para una buena comida.</p>
-        <form onSubmit={submitForm}>
+        <Form method="post" onSubmit={submitForm}>
           <div className="row g-3">
             <div className="col-12 col-md-6">
               <label className="form-label" htmlFor="name">Nombre completo</label>
@@ -107,11 +111,12 @@ export default function FormularioReserva({ selectedDate, onSelectDate, reservat
           </div>
           {conflict && <div className="alert alert-warning mt-3 mb-0" role="status">Mesa ocupada en el horario elegido. Prueba otra hora o mesa.</div>}
           {error && <div className="alert alert-danger mt-3 mb-0" role="alert">{error}</div>}
-          <button className="btn btn-danger btn-lg w-100 rounded-pill mt-4" type="submit" disabled={conflict}>
-            Confirmar reserva
+          {actionData?.error && <div className="alert alert-danger mt-3 mb-0" role="alert">{actionData.error}</div>}
+          <button className="btn btn-danger btn-lg w-100 rounded-pill mt-4" type="submit" disabled={conflict || isSubmitting}>
+            {isSubmitting ? 'Guardando reserva...' : 'Confirmar reserva'}
           </button>
-          <p className="small text-secondary text-center mt-3 mb-0">La reserva se guarda en este dispositivo.</p>
-        </form>
+          <p className="small text-secondary text-center mt-3 mb-0">La reserva se guarda en el servidor.</p>
+        </Form>
       </div>
     </section>
   )

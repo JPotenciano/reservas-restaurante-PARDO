@@ -1,8 +1,8 @@
-import { Link, useLocation } from 'react-router-dom'
+import { Link } from 'react-router-dom'
+import { useSelector } from 'react-redux'
 
 export default function Confirmacion() {
-  const { state } = useLocation()
-  const reservation = state?.reservation
+  const reservation = useSelector((state) => state.reservations.lastCreatedReservation)
 
   if (!reservation) {
     return (
@@ -25,7 +25,7 @@ export default function Confirmacion() {
           <div className="display-3 text-success mb-3" aria-hidden="true">✓</div>
           <span className="badge text-bg-success rounded-pill mb-3">RESERVA CONFIRMADA</span>
           <h1 className="display-6 fw-bold">¡Te esperamos, {reservation.name}!</h1>
-          <p className="text-secondary">Hemos registrado tu reserva. El detalle también está guardado en este dispositivo.</p>
+          <p className="text-secondary">Hemos registrado tu reserva en el servidor.</p>
           <div className="bg-light rounded-3 p-4 text-start my-4">
             <div className="row g-3">
               <div className="col-6"><span className="small text-secondary d-block">Fecha</span>{new Date(`${reservation.date}T12:00:00`).toLocaleDateString('es-PE', { dateStyle: 'long' })}</div>

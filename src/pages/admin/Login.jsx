@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { reservationsApi } from '../../services/reservationsApi.js'
+import { getApiErrorMessage, reservationsApi } from '../../services/reservationsApi.js'
 
 export default function Login() {
   const [email, setEmail] = useState('admin@example.com')
@@ -20,7 +20,7 @@ export default function Login() {
       navigate('/admin', { replace: true })
     } catch (error) {
       setPassword('')
-      setError(error.message)
+      setError(getApiErrorMessage(error, 'No se pudo iniciar sesión.'))
     }
   }
 

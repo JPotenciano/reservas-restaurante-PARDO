@@ -1,4 +1,4 @@
-import { memo, useMemo, useState } from 'react'
+import { Fragment, memo, useMemo, useState } from 'react'
 
 function formatDate(date) {
   return new Date(`${date}T12:00:00`).toLocaleDateString('es-PE', {
@@ -60,6 +60,11 @@ function ListaReservas({
     setError('')
   }
 
+  const cancelReservation = async (reservationId) => {
+    const result = await onRemove(reservationId)
+    if (result && !result.success) setError(result.message)
+  }
+
   const cancelEditing = () => {
     setEditingId(null)
     setDraft(null)
@@ -68,6 +73,7 @@ function ListaReservas({
 
   return (
     <div className="table-responsive">
+      {error && !editingId && <div className="alert alert-danger" role="alert">{error}</div>}
       <table className="table table-hover align-middle mb-0">
         <thead className="table-light">
           <tr>
@@ -80,7 +86,7 @@ function ListaReservas({
         </thead>
         <tbody>
           {sortedReservations.map((reservation) => (
-              <>
+              <Fragment key={reservation.id}>
                 <tr key={reservation.id}>
                   <td>
                     <div className="fw-semibold">{reservation.name}</div>
@@ -102,7 +108,7 @@ function ListaReservas({
                           </button>
                         )}
                         {onRemove && (
-                          <button className="btn btn-sm btn-outline-danger" type="button" onClick={() => onRemove(reservation.id)}>
+                          <button className="btn btn-sm btn-outline-danger" type="button" onClick={() => cancelReservation(reservation.id)}>
                             Cancelar
                           </button>
                         )}
@@ -170,7 +176,7 @@ function ListaReservas({
                     </td>
                   </tr>
                 )}
-              </>
+              </Fragment>
             ))}
         </tbody>
       </table>

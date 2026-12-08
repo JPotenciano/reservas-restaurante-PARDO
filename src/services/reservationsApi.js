@@ -1,42 +1,32 @@
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8080'
+import axios from 'axios'
 
-async function request(path, options = {}) {
+export const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8080'
+
+const client = axios.create({
+  baseURL: API_URL,
+  headers: { 'Content-Type': 'application/json' },
+})
+
+client.interceptors.request.use((config) => {
   const token = sessionStorage.getItem('pardo-admin-token')
-  const headers = {
-    'Content-Type': 'application/json',
-    ...(token ? { Authorization: `Bearer ${token}` } : {}),
-    ...options.headers,
-  }
+  if (token) config.headers.Authorization = `Bearer ${token}`
+  return config
+})
 
-  const response = await fetch(`${API_URL}${path}`, { ...options, headers })
-  if (response.status === 204) return null
-
-  const data = await response.json().catch(() => ({}))
-  if (!response.ok) {
-    throw new Error(data.message || 'No se pudo completar la operación.')
-  }
-  return data
+export function getApiErrorMessage(error, fallback = 'No se pudo completar la operación.') {
+  return error.response?.data?.message || error.message || fallback
 }
 
 export const reservationsApi = {
-  list: () => request('/reservations'),
+  list: async () => (await client.get('/reservations')).data,
   subscribe: (onChange) => {
     const source = new EventSource(`${API_URL}/reservations/events`)
     source.addEventListener('reservations-changed', onChange)
     return () => source.close()
   },
-  getById: (id) => request(`/reservations/${encodeURIComponent(id)}`),
-  create: (reservation) => request('/reservations', {
-    method: 'POST',
-    body: JSON.stringify(reservation),
-  }),
-  update: (id, changes) => request(`/reservations/${id}`, {
-    method: 'PUT',
-    body: JSON.stringify(changes),
-  }),
-  remove: (id) => request(`/reservations/${id}`, { method: 'DELETE' }),
-  login: (email, password) => request('/auth/login', {
-    method: 'POST',
-    body: JSON.stringify({ email, password }),
-  }),
+  getById: async (id) => (await client.get(`/reservations/${encodeURIComponent(id)}`)).data,
+  create: async (reservation) => (await client.post('/reservations', reservation)).data,
+  update: async (id, changes) => (await client.put(`/reservations/${encodeURIComponent(id)}`, changes)).data,
+  remove: async (id) => (await client.delete(`/reservations/${encodeURIComponent(id)}`)).data,
+  login: async (email, password) => (await client.post('/auth/login', { email, password })).data,
 }

@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
 import CalendarioInteractivo from '../../componentes/CalendarioInteractivo.jsx'
 import FormularioReserva from '../../componentes/FormularioReserva.jsx'
 
@@ -8,15 +7,8 @@ function getTodayKey() {
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
 }
 
-export default function BuscarDisponibilidad({ reservations, addReservation }) {
+export default function BuscarDisponibilidad({ reservations }) {
   const [selectedDate, setSelectedDate] = useState(getTodayKey)
-  const navigate = useNavigate()
-
-  const submitReservation = async (reservation) => {
-    const result = await addReservation(reservation)
-    if (result.success) navigate('/confirmacion', { state: { reservation: result.reservation } })
-    return result
-  }
 
   return (
     <>
@@ -56,7 +48,6 @@ export default function BuscarDisponibilidad({ reservations, addReservation }) {
               selectedDate={selectedDate}
               onSelectDate={setSelectedDate}
               reservations={reservations}
-              onSubmit={submitReservation}
             />
           </div>
         </div>

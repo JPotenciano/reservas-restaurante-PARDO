@@ -1,4 +1,16 @@
-import { bookingReducer, reservationsOverlap } from './bookingSlice.js'
+jest.mock('../services/reservationsApi.js', () => ({
+  getApiErrorMessage: jest.fn(),
+  reservationsApi: {},
+}))
+
+import {
+  bookingReducer,
+  createReservation,
+  fetchReservations,
+  removeReservation,
+  reservationsOverlap,
+  updateReservation,
+} from './bookingSlice.js'
 
 const firstReservation = {
   id: 'reservation-1',
@@ -8,37 +20,51 @@ const firstReservation = {
 }
 
 describe('bookingReducer', () => {
-  test('loads, updates, and removes reservations', () => {
+  test('tracks API loading and loaded reservations', () => {
+    const loadingState = bookingReducer(undefined, fetchReservations.pending('request-1'))
+    expect(loadingState.status).toBe('loading')
+
     const loadedState = bookingReducer(
-      { reservations: [] },
-      { type: 'reservations/load', payload: [firstReservation] },
+      loadingState,
+      fetchReservations.fulfilled([firstReservation], 'request-1'),
     )
-    expect(loadedState.reservations).toEqual([firstReservation])
-
-    const updatedState = bookingReducer(loadedState, {
-      type: 'reservations/update',
-      payload: { id: firstReservation.id, changes: { guests: 3 } },
-    })
-    expect(updatedState.reservations[0]).toMatchObject({ guests: 3 })
-
-    const removedState = bookingReducer(updatedState, {
-      type: 'reservations/remove',
-      payload: firstReservation.id,
-    })
-    expect(removedState.reservations).toEqual([])
+    expect(loadedState.status).toBe('succeeded')
+    expect(loadedState.items).toEqual([firstReservation])
   })
 
-  test('does not mutate the existing state when adding a reservation', () => {
-    const initialState = { reservations: [firstReservation] }
-    const nextReservation = { ...firstReservation, id: 'reservation-2' }
+  test('applies successful create, update, and remove actions', () => {
+    const createdReservation = { ...firstReservation, guests: 2 }
+    const createdState = bookingReducer(
+      undefined,
+      createReservation.fulfilled(createdReservation, 'request-1', createdReservation),
+    )
+    expect(createdState.items).toEqual([createdReservation])
+    expect(createdState.lastCreatedReservation).toEqual(createdReservation)
 
-    const nextState = bookingReducer(initialState, {
-      type: 'reservations/add',
-      payload: nextReservation,
-    })
+    const updatedState = bookingReducer(
+      createdState,
+      updateReservation.fulfilled(
+        { id: firstReservation.id, changes: { guests: 3 } },
+        'request-2',
+        { id: firstReservation.id, changes: { guests: 3 } },
+      ),
+    )
+    expect(updatedState.items[0].guests).toBe(3)
 
-    expect(nextState.reservations).toHaveLength(2)
-    expect(initialState.reservations).toHaveLength(1)
+    const removedState = bookingReducer(
+      updatedState,
+      removeReservation.fulfilled(firstReservation.id, 'request-3', firstReservation.id),
+    )
+    expect(removedState.items).toEqual([])
+  })
+
+  test('records an API error when loading fails', () => {
+    const failedState = bookingReducer(
+      undefined,
+      fetchReservations.rejected(null, 'request-1', undefined, 'Servidor no disponible'),
+    )
+    expect(failedState.status).toBe('failed')
+    expect(failedState.error).toBe('Servidor no disponible')
   })
 })
 
@@ -48,4 +74,25 @@ test('allows back-to-back bookings without treating them as overlapping', () => 
     startTime: '19:00',
     endTime: '20:00',
   })).toBe(false)
+})
+
+test('detects an actual time overlap', () => {
+  expect(reservationsOverlap(firstReservation, {
+    ...firstReservation,
+    startTime: '18:30',
+    endTime: '19:30',
+  })).toBe(true)
+})
+
+test('rejects a conflicting reservation before calling the API', async () => {
+  const reservation = { ...firstReservation, table: 2 }
+  const action = createReservation(reservation)
+  const result = await action(
+    jest.fn(),
+    () => ({ reservations: { items: [{ ...firstReservation, table: 2 }] } }),
+    undefined,
+  )
+
+  expect(result.type).toBe('reservations/create/rejected')
+  expect(result.payload).toMatch(/ya está reservada/)
 })

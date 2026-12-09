@@ -1,5 +1,5 @@
 import { Link, NavLink } from 'react-router-dom'
-import { useAuth } from '../context/useAuth.js'
+import { useAuth } from '../../context/useAuth.js'
 
 export default function Navbar() {
   const { role, isAuthenticated } = useAuth()

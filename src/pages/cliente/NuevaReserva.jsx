@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import CalendarioInteractivo from '../../components/CalendarioInteractivo.jsx'
-import FormularioReserva from '../../components/FormularioReserva.jsx'
+import CalendarioInteractivo from '../../components/subcomponetes/CalendarioInteractivo.jsx'
+import FormularioReserva from '../../components/subcomponetes/FormularioReserva.jsx'
 
 function getTodayKey() {
   const now = new Date()

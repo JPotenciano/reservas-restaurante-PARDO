@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom'
-import { useAuth } from '../context/useAuth.js'
+import { useAuth } from '../../context/useAuth.js'
 
 export default function Sidebar() {
   const { signOut } = useAuth()

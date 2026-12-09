@@ -1,6 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/useAuth.js'
-import ListaReservas from '../../components/ListaReservas.jsx'
+import ListaReservas from '../../components/subcomponetes/ListaReservas.jsx'
 
 export default function PanelAdmin({ reservations, stats }) {
   const navigate = useNavigate()

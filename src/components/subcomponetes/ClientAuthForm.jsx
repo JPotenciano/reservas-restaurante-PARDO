@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { useAuth } from '../context/useAuth.js'
-import { getApiErrorMessage } from '../services/api.js'
-import { authService } from '../services/reservasService.js'
+import { useAuth } from '../../context/useAuth.js'
+import { getApiErrorMessage } from '../../services/api.js'
+import { authService } from '../../services/reservasService.js'
 
 export default function ClientAuthForm({ mode }) {
   const isRegistering = mode === 'register'

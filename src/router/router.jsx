@@ -1,7 +1,7 @@
 import { createBrowserRouter, Navigate } from 'react-router-dom'
 import Layout from '../components/Layout.jsx'
 import AdminLayout from '../components/AdminLayout.jsx'
-import RutaProtegida from '../components/RutaProtegida.jsx'
+import RutaProtegida from '../components/subcomponetes/RutaProtegida.jsx'
 import Home from '../pages/Home.jsx'
 import EditarReserva from '../pages/admin/EditarReserva.jsx'
 import Login from '../pages/admin/Login.jsx'

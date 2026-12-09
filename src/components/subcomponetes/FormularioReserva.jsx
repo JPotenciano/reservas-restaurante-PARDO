@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Form, useActionData, useNavigation } from 'react-router-dom'
-import { reservationsOverlap } from '../hooks/useBooking.js'
+import { reservationsOverlap } from '../../hooks/useBooking.js'
 
 const TABLES = Array.from({ length: 12 }, (_, index) => index + 1)
 const today = new Date()

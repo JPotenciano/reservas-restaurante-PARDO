@@ -7,7 +7,7 @@ export default function Home() {
         <div className="row align-items-center g-4 py-lg-5">
           <div className="col-lg-8">
             <span className="badge rounded-pill text-bg-danger mb-3">PARDO · COCINA DE BARRIO</span>
-            <h1 className="display-4 fw-bold">Una mesa lista para <span className="text-warning">disfrutar.</span></h1>
+            <h1 className="display-4 fw-bold">Una mesa lista para NAVIDAD <span className="text-warning">disfrutar.</span></h1>
             <p className="lead text-white-50">Elige el día y la hora; nosotros nos encargamos del resto.</p>
             <Link className="btn btn-danger btn-lg rounded-pill px-4 mt-3" to="/reservas/nueva">
               Reservar una mesa
